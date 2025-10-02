@@ -1,0 +1,179 @@
+/* style.css - Phong cách Night Safari */
+
+/* Biến màu */
+:root {
+    --dark-jungle: #0A190B; /* Màu nền rừng rậm tối */
+    --canopy-green: #38761D; /* Màu xanh lá cây đậm của tán cây */
+    --moonlight-silver: #F0F0F0; /* Màu chữ ánh trăng */
+    --lion-gold: #FFC000; /* Màu vàng của sư tử, dùng cho tiêu đề/highlight */
+    --twilight-blue: #0A566A; /* Màu xanh hoàng hôn/nút */
+    --paw-print-pattern: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><circle fill="%231a311c" cx="5" cy="5" r="4"/></svg>'); /* Hoa văn dấu chân nhẹ */
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: var(--dark-jungle);
+    background-image: var(--paw-print-pattern);
+    color: var(--moonlight-silver);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* Tiêu đề chính */
+h1 {
+    text-align: center;
+    color: var(--lion-gold);
+    border-bottom: 3px solid var(--canopy-green);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Khối chung cho từ vựng và câu */
+.section-container {
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+    background-color: rgba(10, 25, 11, 0.85); /* Hộp tối mờ */
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--canopy-green);
+}
+
+/* Tiêu đề phần */
+h2 {
+    color: var(--canopy-green);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 0;
+}
+
+/* Bảng từ vựng */
+.vocabulary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.vocab-item {
+    padding: 15px;
+    border: 1px dashed var(--canopy-green);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s;
+}
+
+.vocab-item:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.vocab-word {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--lion-gold);
+}
+
+.vocab-phonetic {
+    color: var(--canopy-green);
+    font-style: italic;
+    margin: 5px 0;
+}
+
+.vocab-type {
+    font-size: 0.9em;
+    color: #90a4ae;
+}
+
+.vocab-meaning {
+    color: var(--moonlight-silver);
+    margin-top: 5px;
+}
+
+/* Khối câu mẫu */
+.sentence-item {
+    padding: 20px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--twilight-blue);
+    background-color: rgba(56, 118, 29, 0.1); /* Màu xanh nhẹ */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.sentence-english {
+    font-size: 1.15em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--moonlight-silver);
+}
+
+.sentence-vietnamese {
+    font-style: italic;
+    color: #B0C4DE; /* Màu xanh nhạt hơn */
+    margin-bottom: 15px;
+    border-bottom: 1px dotted var(--canopy-green);
+    padding-bottom: 10px;
+}
+
+/* Vùng nút chung */
+.action-buttons, .vocab-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Nút Ghi Âm */
+.btn-record {
+    background-color: var(--twilight-blue);
+    color: var(--moonlight-silver);
+}
+
+.btn-record:hover {
+    background-color: #0d6e87;
+    transform: translateY(-1px);
+}
+
+/* Nút Tải Về */
+.btn-download {
+    background-color: var(--canopy-green);
+    color: var(--moonlight-silver);
+}
+
+.btn-download:hover {
+    background-color: #2e6018;
+    transform: translateY(-1px);
+}
+
+/* Trạng thái ghi âm */
+.recording {
+    background-color: #CC0000 !important; /* Màu đỏ nguy hiểm */
+    color: white !important;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        box-shadow: 0 0 5px #CC0000, 0 0 10px #CC0000;
+    }
+    to {
+        box-shadow: 0 0 10px #CC0000, 0 0 20px rgba(204, 0, 0, 0.5);
+    }
+}
+
+/* Các biểu tượng */
+.icon {
+    font-size: 1.2em;
+}

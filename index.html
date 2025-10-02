@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Hành Speaking - Night Safari</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <h1><i class="icon fas fa-moon"></i> Night Safari Speaking Practice <i class="icon fas fa-paw"></i></h1>
+
+    <div class="section-container">
+        <h2><i class="icon fas fa-book"></i> Từ Vựng & Phiên Âm (<span id="vocab-count"></span> Words)</h2>
+        <div class="vocabulary-grid" id="vocabulary-section">
+            </div>
+    </div>
+
+    <div class="section-container">
+        <h2><i class="icon fas fa-comments"></i> Câu Ví Dụ Thực Hành Speaking</h2>
+        <div id="sentences-section">
+            </div>
+    </div>
+
+    <script>
+        // --- DỮ LIỆU TỪ ẢNH CỦA BẠN ---
+        const vocabularyData = [
+            { word: "Mother", phonetic: "/ˈmʌðə(r)/", type: "(n)", meaning: "mẹ" },
+            { word: "Member", phonetic: "/ˈmembə(r)/", type: "(n)", meaning: "thành viên" },
+            { word: "Manner", phonetic: "/ˈmænə(r)/", type: "(n)", meaning: "cách thức" },
+            { word: "Doctor", phonetic: "/ˈdɒktə(r)/", type: "(n)", meaning: "bác sĩ" },
+            { word: "Apple", phonetic: "/ˈæpl/", type: "(n)", meaning: "quả táo" },
+            { word: "Children", phonetic: "/ˈtʃɪldrən/", type: "(n)", meaning: "trẻ em" },
+            { word: "Lovely", phonetic: "/ˈlʌvli/", type: "(adj)", meaning: "đáng yêu" },
+            { word: "Handsome", phonetic: "/ˈhænsəm/", type: "(adj)", meaning: "đẹp trai" },
+            { word: "Friendship", phonetic: "/ˈfrendʃɪp/", type: "(n)", meaning: "tình bạn" },
+            { word: "Middle", phonetic: "/ˈmɪdl/", type: "(adj)", meaning: "ở giữa" },
+            { word: "Meeting", phonetic: "/ˈmiːtɪŋ/", type: "(n)", meaning: "cuộc họp" },
+            { word: "Present (n)", phonetic: "/ˈprezənt/", type: "(n)", meaning: "hiện tại" },
+            { word: "Desert", phonetic: "/ˈdezət/", type: "(n)", meaning: "sa mạc" },
+            { word: "Answer", phonetic: "/ˈɑːnsə(r)/", type: "(n)", meaning: "câu trả lời" },
+            { word: "Expect", phonetic: "/ɪkˈspekt/", type: "(v)", meaning: "kỳ vọng" },
+            { word: "Delay", phonetic: "/dɪˈleɪ/", type: "(v)", meaning: "trì hoãn" },
+            { word: "Reply", phonetic: "/rɪˈplaɪ/", type: "(v)", meaning: "trả lời" },
+            { word: "Believe", phonetic: "/bɪˈliːv/", type: "(v)", meaning: "tin tưởng" },
+            { word: "Admit", phonetic: "/ədˈmɪt/", type: "(v)", meaning: "thừa nhận" },
+            { word: "Accept", phonetic: "/əkˈsept/", type: "(v)", meaning: "chấp nhận" },
+            { word: "Confirm", phonetic: "/kənˈfɜːm/", type: "(v)", meaning: "xác nhận" },
+            { word: "Enjoy", phonetic: "/ɪnˈdʒɔɪ/", type: "(v)", meaning: "hưởng thụ" },
+            { word: "Begin", phonetic: "/bɪˈɡɪn/", type: "(v)", meaning: "bắt đầu" },
+            { word: "Relax", phonetic: "/rɪˈlæks/", type: "(v)", meaning: "thư giãn" },
+            { word: "Forget", phonetic: "/fəˈɡet/", type: "(v)", meaning: "quên" },
+            { word: "Repeat", phonetic: "/rɪˈpiːt/", type: "(v)", meaning: "lặp lại" },
+            { word: "Deny", phonetic: "/dɪˈnaɪ/", type: "(v)", meaning: "phủ nhận" },
+            { word: "Suggest", phonetic: "/səˈdʒest/", type: "(v)", meaning: "gợi ý" },
+            { word: "Present (v)", phonetic: "/prɪˈzent/", type: "(v)", meaning: "trình bày" }
+        ];
+
+        const sentenceData = [
+            {
+                id: "1",
+                en: "The member should not delay his reply to the mother, who expects him to admit his mistake about the meeting in the middle of the desert.",
+                vi: "(Thành viên đó không nên trì hoãn câu trả lời với người mẹ, người kỳ vọng anh ta thừa nhận lỗi lầm về cuộc họp ở giữa sa mạc)."
+            },
+            {
+                id: "2",
+                en: "I believe that handsome children who enjoy their lovely friendship should forget the answer and simply relax before they begin to repeat the task.",
+                vi: "(Tôi tin rằng những đứa trẻ đẹp trai, những người hưởng thụ tình bạn đáng yêu của chúng, nên quên câu trả lời và chỉ cần thư giãn trước khi chúng bắt đầu lặp lại nhiệm vụ.)"
+            },
+            {
+                id: "3",
+                en: "The doctor asked the patient to confirm and accept the manner in which he would present his apple (case), but the patient chose to deny the suggestion.",
+                vi: "(Vị bác sĩ yêu cầu bệnh nhân xác nhận và chấp nhận cách thức ông ấy sẽ trình bày trường hợp (táo) của mình, nhưng bệnh nhân chọn phủ nhận gợi ý đó.)"
+            }
+        ];
+        // --- KẾT THÚC DỮ LIỆU ---
+
+        // Hiển thị số lượng từ vựng
+        document.getElementById('vocab-count').textContent = vocabularyData.length;
+
+        // --- HÀM TẠO HTML ---
+        function createVocabItemHTML(item) {
+            return `
+                <div class="vocab-item" data-id="v-${item.word}">
+                    <div class="vocab-word">${item.word}</div>
+                    <div class="vocab-phonetic">${item.phonetic}</div>
+                    <div class="vocab-meaning">${item.meaning} <span class="vocab-type">${item.type}</span></div>
+                    <div class="vocab-action-buttons">
+                        <button class="btn btn-record" onclick="toggleRecord(this, 'v-${item.word}')">
+                            <i class="icon fas fa-microphone"></i> Ghi âm
+                        </button>
+                        <button class="btn btn-download" data-blob-url="" onclick="downloadRecording(this)" disabled>
+                            <i class="icon fas fa-download"></i> Tải về
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createSentenceItemHTML(item) {
+            return `
+                <div class="sentence-item" data-id="s-${item.id}">
+                    <div class="sentence-english">**Câu ${item.id}:** ${item.en}</div>
+                    <div class="sentence-vietnamese">${item.vi}</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-record" onclick="toggleRecord(this, 's-${item.id}')">
+                            <i class="icon fas fa-microphone"></i> Ghi âm
+                        </button>
+                        <button class="btn btn-download" data-blob-url="" onclick="downloadRecording(this)" disabled>
+                            <i class="icon fas fa-download"></i> Tải bản ghi
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Chèn nội dung vào trang
+        document.getElementById('vocabulary-section').innerHTML = vocabularyData.map(createVocabItemHTML).join('');
+        document.getElementById('sentences-section').innerHTML = sentenceData.map(createSentenceItemHTML).join('');
+
+        // --- LOGIC GHI ÂM (MediaRecorder API) ---
+        let mediaRecorder;
+        let audioChunks = [];
+        let currentRecordElement;
+        let currentDownloadButton;
+
+        async function toggleRecord(button, id) {
+            const parentElement = document.querySelector(`[data-id="${id}"]`);
+            currentDownloadButton = parentElement.querySelector('.btn-download');
+
+            if (button.classList.contains('recording')) {
+                // Đang ghi âm -> Dừng lại
+                button.classList.remove('recording');
+                button.innerHTML = '<i class="icon fas fa-microphone"></i> Ghi âm';
+                button.textContent = 'Ghi âm';
+
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                }
+
+            } else {
+                // Chuẩn bị ghi âm -> Bắt đầu
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+                    // Khởi tạo MediaRecorder
+                    // Sử dụng 'audio/webm' vì bạn yêu cầu file webm
+                    mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        // 1. Tạo Blob từ các chunk
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+
+                        // 2. Tạo URL tạm thời (Blob URL)
+                        const audioUrl = URL.createObjectURL(audioBlob);
+
+                        // 3. Cập nhật nút Tải về
+                        currentDownloadButton.setAttribute('data-blob-url', audioUrl);
+                        currentDownloadButton.disabled = false;
+
+                        // Dừng các track của stream để giải phóng mic
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+
+                    // Bắt đầu ghi âm
+                    mediaRecorder.start();
+
+                    // Cập nhật trạng thái nút
+                    button.classList.add('recording');
+                    button.innerHTML = '<i class="icon fas fa-stop"></i> Đang Ghi...';
+                    currentDownloadButton.disabled = true;
+                    currentDownloadButton.setAttribute('data-blob-url', ''); // Xóa URL cũ
+
+                } catch (error) {
+                    alert('Không thể truy cập microphone. Vui lòng cho phép truy cập.');
+                    console.error('Lỗi truy cập mic:', error);
+                    button.classList.remove('recording');
+                    button.innerHTML = '<i class="icon fas fa-microphone"></i> Ghi âm';
+                }
+            }
+        }
+
+        function downloadRecording(button) {
+            const blobUrl = button.getAttribute('data-blob-url');
+            if (blobUrl) {
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = blobUrl;
+
+                // Lấy ID của mục để đặt tên file
+                const parentId = button.closest('[data-id]').getAttribute('data-id');
+                a.download = `${parentId}-recording.webm`; // Tên file .webm
+
+                document.body.appendChild(a);
+                a.click();
+
+                // Dọn dẹp
+                window.URL.revokeObjectURL(blobUrl); // Giải phóng Blob URL sau khi tải
+                document.body.removeChild(a);
+                button.setAttribute('data-blob-url', ''); // Xóa URL sau khi tải
+                button.disabled = true; // Vô hiệu hóa lại nút tải về
+            }
+        }
+    </script>
+</body>
+</html>
